@@ -1,4 +1,3 @@
-
 ---
 import ImageMod from "@/components/ImageMod.astro";
 import Base from "@/layouts/Base.astro";
@@ -38,112 +37,12 @@ const call_to_action = (await getEntry(
 const { banner, features } = homepage.data as Homepage;
 ---
 
-<style>
-/* Container moderne */
-.modern-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-/* Bannière avec Grid */
-.banner-grid {
-  display: grid;
-  place-items: center;
-  gap: 2rem;
-  min-height: 80vh;
-  padding: 3.5rem 0;
-}
-
-.banner-content {
-  width: min(75%, 600px);
-  text-align: center;
-}
-
-.banner-image {
-  width: 100%;
-  max-width: 1200px;
-}
-
-/* Features avec Grid alternant */
-.feature-grid {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 4rem;
-  align-items: center;
-  padding: 2rem 0;
-}
-
-.feature-grid--reversed {
-  grid-template-columns: 7fr 5fr;
-}
-
-.feature-image {
-  justify-self: center;
-}
-
-.feature-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-/* Liste avec Flexbox */
-.feature-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin: 2rem 0;
-  list-style: none;
-  padding: 0;
-}
-
-.feature-list-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.check-icon {
-  color: #10b981;
-  margin-top: 0.125rem;
-  flex-shrink: 0;
-}
-
-/* Section backgrounds */
-.section-gradient {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .feature-grid,
-  .feature-grid--reversed {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .banner-content {
-    width: 90%;
-  }
-
-  .banner-grid {
-    min-height: auto;
-    padding: 2rem 0;
-  }
-
-  .modern-container {
-    padding: 0 1rem;
-  }
-}
-</style>
-
 <Base>
-  <!-- Banner moderne -->
-  <section class="section">
-    <div class="modern-container">
-      <div class="banner-grid">
-        <div class="banner-content">
+  <!-- Banner -->
+  <section class="section pt-14">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="lg:col-7 md:col-9 mb-8 text-center">
           <h1
             set:html={markdownify(banner.title)}
             class="mb-4 text-h3 lg:text-h1"
@@ -166,7 +65,7 @@ const { banner, features } = homepage.data as Homepage;
         </div>
         {
           banner.image && (
-            <div class="banner-image">
+            <div class="col-12">
               <ImageMod
                 src={banner.image}
                 height={380}
@@ -182,15 +81,15 @@ const { banner, features } = homepage.data as Homepage;
   </section>
   <!-- /Banner -->
 
-  <!-- Features avec Grid moderne -->
+  <!-- Features -->
   {
     features.map((feature, index: number) => (
-      <section
-        class={`section-sm ${index % 2 === 0 ? "section-gradient" : ""}`}
-      >
-        <div class="modern-container">
-          <div class={`feature-grid ${index % 2 !== 0 ? "feature-grid--reversed" : ""}`}>
-            <div class="feature-image">
+      <section class={`section-sm ${index % 2 === 0 && "bg-gradient"}`}>
+        <div class="container">
+          <div class="row items-center justify-between">
+            <div
+              class={`mb:md-0 mb-6 md:col-5 ${index % 2 !== 0 && "md:order-2"}`}
+            >
               <ImageMod
                 src={feature.image}
                 height={480}
@@ -199,19 +98,19 @@ const { banner, features } = homepage.data as Homepage;
                 format="webp"
               />
             </div>
-            <div class="feature-content">
+            <div class={`md:col-7 lg:col-6 ${index % 2 !== 0 && "md:order-1"}`}>
               <h2 set:html={markdownify(feature.title)} class="mb-4" />
               <p set:html={markdownify(feature.content)} class="mb-8 text-lg" />
-              <ul class="feature-list">
+              <ul>
                 {feature.bulletpoints.map((bullet: string) => (
-                  <li class="feature-list-item">
-                    <FaCheck className="check-icon" />
+                  <li class="relative mb-4 pl-6">
+                    <FaCheck className={"absolute left-0 top-1.5"} />
                     <span set:html={markdownify(bullet)} />
                   </li>
                 ))}
               </ul>
               {feature.button.enable && (
-                <a class="btn btn-primary" href={feature.button.link}>
+                <a class="btn btn-primary mt-5" href={feature.button.link}>
                   {feature.button.label}
                 </a>
               )}
@@ -226,4 +125,3 @@ const { banner, features } = homepage.data as Homepage;
   <Testimonial testimonial={testimonial} />
   <CallToAction call_to_action={call_to_action} />
 </Base>
-

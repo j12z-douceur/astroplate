@@ -1,16 +1,23 @@
-import config from "@/config/config.json";
+import siteConfig from "@/config/config.json";
 import { DiscussionEmbed } from "disqus-react";
 import React from "react";
 
-const Disqus = ({ className }: { className?: string }) => {
-  const { disqus } = config;
+interface DisqusProps {
+  className?: string;
+  config?: {
+    url: string;
+    identifier: string;
+    title?: string;
+  };
+}
+
+const Disqus = ({ className, config }: DisqusProps) => {
+  const { disqus } = siteConfig;
+  const disqusConfig = config ?? disqus.settings;
   return (
     <div className={className}>
       {disqus.enable && (
-        <DiscussionEmbed
-          shortname={disqus.shortname}
-          config={disqus.settings}
-        />
+        <DiscussionEmbed shortname={disqus.shortname} config={disqusConfig} />
       )}
     </div>
   );

@@ -17,6 +17,11 @@ const posts = await getSinglePage(COLLECTION_FOLDER);
 const similarPosts = similarItems(post, posts);
 const { Content } = await render(post);
 const { title, description, author, categories, image, date, tags } = post.data;
+const disqusConfig = {
+  url: Astro.url.href,
+  identifier: post.id,
+  title,
+};
 ---
 
 <section class="section pt-7">
@@ -92,7 +97,7 @@ const { title, description, author, categories, image, date, tags } = post.data;
             />
           </div>
         </div>
-        <Disqus className="mt-20" client:load />
+        <Disqus className="mt-20" config={disqusConfig} client:load />
       </article>
     </div>
 
